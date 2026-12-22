@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saaf Suthra Dry Cleaners — Dry Cleaning & Laundry in the USA (Sample Demo)</title>
+<meta name="description" content="Demo dry cleaning and laundry website with sample US prices in dollars. Pickup and delivery, wash and fold, steam press and order tracking.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#17323a;background:#f4fafb;line-height:1.55}
+a{color:#087f8c;text-decoration:none}img{max-width:100%;display:block}
+.topbar{background:#073b4c;color:#dff6f8;font-size:.85rem;padding:.45rem 1rem;text-align:center}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px rgba(0,60,70,.14)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;flex-wrap:wrap}
+.logo{font-size:1.35rem;font-weight:800;color:#073b4c}.logo span{color:#0aa6a6}.logo small{display:block;font-size:.72rem;font-weight:600;color:#5b7a82;letter-spacing:.04em}
+.links{margin-left:auto;display:flex;gap:.9rem;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:#0aa6a6;color:#fff;font-weight:800;padding:.75rem 1.25rem;border-radius:999px;font-size:.95rem}
+.btn:hover{background:#087f8c}.btn.alt{background:#ffb703;color:#3a2b00}.btn.ghost{background:#e6f4f5;color:#073b4c}.btn.danger{background:#c0392b}.btn.small{padding:.45rem .9rem;font-size:.85rem}
+.hero{background:linear-gradient(120deg,#073b4c,#087f8c);color:#fff}
+.hero-in{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:3rem 1rem}
+.hero h1{font-size:2.6rem;line-height:1.12;margin:.4rem 0}.hero p{color:#d8f3f5;font-size:1.05rem}
+.badge{display:inline-block;background:#ffb703;color:#3a2b00;font-weight:800;padding:.25rem .8rem;border-radius:999px;font-size:.8rem}
+.hero img{border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;height:100%;object-fit:cover}
+.stats{max-width:1180px;margin:-1.6rem auto 0;padding:0 1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.stat{background:#fff;border-radius:16px;padding:1rem;text-align:center;box-shadow:0 8px 24px rgba(0,60,70,.12)}
+.stat b{font-size:1.5rem;color:#087f8c;display:block}
+section{max-width:1180px;margin:auto;padding:3rem 1rem 1rem}
+h2{font-size:2rem;color:#073b4c;margin:.2rem 0 .4rem}.sub{color:#5b7a82;margin-top:0;max-width:760px}
+.grid{display:grid;gap:1.1rem}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,60,70,.10)}
+.card img{width:100%;height:185px;object-fit:cover}.card .pad{padding:1.05rem}.card h3{margin:.1rem 0 .4rem;color:#073b4c}
+.price-tag{font-weight:800;color:#087f8c}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,60,70,.10)}
+th{background:#073b4c;color:#fff;text-align:left;padding:.85rem 1rem}td{padding:.75rem 1rem;border-top:1px solid #e2eef0}
+tr:nth-child(even) td{background:#f2f9fa}.tbl-wrap{overflow-x:auto;border-radius:16px}
+.pkg{padding:1.6rem;text-align:center}.pkg .amount{font-size:2rem;font-weight:800;color:#087f8c}.pkg ul{text-align:left;padding-left:1.2rem}
+.pkg.hot{outline:3px solid #ffb703}
+.panel{background:#fff;border-radius:18px;padding:1.5rem;box-shadow:0 8px 24px rgba(0,60,70,.10)}
+.calc-row{display:grid;grid-template-columns:1fr 110px 130px;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px dashed #d7e7ea}
+input,select,textarea{width:100%;padding:.65rem .8rem;border:1.5px solid #bcd8dc;border-radius:10px;font:inherit;background:#fff}
+label{font-weight:700;font-size:.9rem;display:block;margin:.7rem 0 .25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.total-box{background:#073b4c;color:#fff;border-radius:14px;padding:1.1rem;margin-top:1rem}
+.total-box .row{display:flex;justify-content:space-between;padding:.25rem 0}.total-box .grand{font-size:1.35rem;font-weight:800;color:#ffd166;border-top:1px solid #2b6474;margin-top:.5rem;padding-top:.6rem}
+.steps{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.step{flex:1;min-width:120px;text-align:center;padding:.7rem .4rem;border-radius:12px;background:#e6f4f5;color:#5b7a82;font-weight:700;font-size:.82rem}
+.step.done{background:#0aa6a6;color:#fff}.step.now{background:#ffb703;color:#3a2b00}
+.gallery img{height:210px}.gallery figcaption{padding:.7rem 1rem;font-weight:700;color:#073b4c}figure{margin:0}
+
+details{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:.6rem 0;box-shadow:0 4px 14px rgba(0,60,70,.08)}
+summary{font-weight:800;color:#073b4c;cursor:pointer}
+.msg{border-radius:12px;padding:1rem;margin-top:1rem;display:none}.msg.ok{display:block;background:#e2f6ec;color:#14532d}.msg.err{display:block;background:#fde8e8;color:#7b1d1d}
+.order{border:1.5px solid #d7e7ea;border-radius:14px;padding:1rem;margin:.7rem 0;background:#fbfdfe}
+.pill{display:inline-block;padding:.15rem .7rem;border-radius:999px;background:#e6f4f5;font-weight:800;font-size:.8rem;color:#073b4c}
+footer{background:#073b4c;color:#cfe9ec;margin-top:3rem;padding:2.2rem 1rem;text-align:center}
+.note{background:#fff7dd;border:1.5px dashed #e0a800;border-radius:14px;padding:1rem 1.2rem}
+.hidden{display:none!important}
+@media(max-width:900px){.g3,.stats{grid-template-columns:repeat(2,1fr)}.hero-in,.two{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+@media(max-width:560px){.g3,.calc-row{grid-template-columns:1fr 80px 100px}.links{margin-left:0}}
+</style>
+<script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script>(function(){function fix(){if(!window.__P)return;document.querySelectorAll('img').forEach(function(el){var s=el.getAttribute('src')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.src=window.__P[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.style.backgroundImage='url('+window.__P[m[1]]+')';});}document.addEventListener('DOMContentLoaded',function(){fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});setInterval(fix,800);});})();</script></head>
+<body>
+<div class="topbar">DEMO WEBSITE — Sample business with sample US data &amp; prices in USD ($). Not a real shop.</div>
+<header><div class="nav">
+<div class="logo">Saaf <span>Suthra</span> Dry Cleaners<small>USA · SAMPLE DEMO</small></div>
+<nav class="links">
+<a href="#services">Services</a><a href="#prices">Price List</a><a href="#packages">Packages</a>
+<a href="#calculator">Calculator</a><a href="#tracking">Track Order</a><a href="#booking">Book Pickup</a>
+<a href="#admin">Admin</a>
+</nav></div></header>
+
+<div class="hero"><div class="hero-in">
+<div>
+<span class="badge">Free pickup on orders over $35 (sample)</span>
+<h1>Fresh clothes, perfect press — pickup and delivery at your door.</h1>
+<p>Saaf Suthra Dry Cleaners (sample) — dry cleaning, wash &amp; fold, steam press and stain removal for shirts, suits, dresses, wedding gowns, curtains and comforters. Standard delivery in 2–3 days, express in 24 hours.</p>
+<p><a class="btn alt" href="#booking">Book Home Pickup</a> <a class="btn ghost" href="#prices">See Price List</a></p>
+<p>Call or text (sample): (555) 010-1234 · Shop: (555) 010-5678</p>
+</div>
+<img src="__PIC0__" alt="Counter staff handing freshly cleaned and packed clothes to a customer, cleaned garments hanging behind">
+</div></div>
+
+<div class="stats">
+<div class="stat"><b>24 hrs</b>Express delivery</div>
+<div class="stat"><b>$1.75/lb</b>Wash &amp; fold from</div>
+<div class="stat"><b>7 days</b>Open every week</div>
+<div class="stat"><b>Local</b>Home pickup &amp; delivery</div>
+</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<p class="sub">The right care for every garment — from delicate wedding gowns to everyday shirts. All rates below are sample US prices in dollars.</p>
+<div class="grid g3">
+<div class="card"><img src="__PIC1__" alt="Dry cleaned shirts and suits hanging in clear protective covers on a rack"><div class="pad"><h3>Dry Cleaning</h3><p>Suits, coats, dresses and delicate fabrics cleaned gently and returned in protective covers, ready to wear.</p><p class="price-tag">2-piece suit from $14.99</p></div></div>
+<div class="card"><img src="__PIC2__" alt="Clean laundry being folded into a neat stack"><div class="pad"><h3>Wash &amp; Fold</h3><p>Everyday laundry washed, dried and neatly folded — priced per pound, ideal for families and busy professionals.</p><p class="price-tag">$1.75 per lb</p></div></div>
+<div class="card"><img src="__PIC3__" alt="Steam iron pressing a white dress shirt on an ironing board"><div class="pad"><h3>Steam Press</h3><p>Crisp steam press for shirts, pants and uniforms. Press-only service is also available.</p><p class="price-tag">Press only $2.50 / piece</p></div></div>
+<div class="card"><img src="__PIC4__" alt="Hands treating and washing a stained garment in soapy water"><div class="pad"><h3>Stain Removal</h3><p>Coffee, food, ink and makeup stains — tested first, then treated safely so color and fabric stay protected.</p><p class="price-tag">Quoted after checking</p></div></div>
+<div class="card"><img src="__PIC5__" alt="Pickup rider carrying laundry bags from a customer's home"><div class="pad"><h3>Home Pickup &amp; Delivery</h3><p>Home pickup and delivery in the local service area. $4.99 pickup fee, free on orders over $35.</p><p class="price-tag">Same-day slots available</p></div></div>
+<div class="card"><div class="pad"><h3>Express Service</h3><p>Need it tomorrow? Express service gets your clothes ready in 24 hours — express rates are shown in the price list.</p><p class="price-tag">Ready in 24 hours</p><p><a class="btn small" href="#calculator">Estimate my bill</a></p></div></div>
+</div>
+</section>
+
+<section id="prices">
+<h2>Price List (Sample USD)</h2>
+<p class="sub">Standard delivery in 2–3 days, express in 24 hours. Prices changed in the admin panel update this list and the calculator.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Item</th><th>Unit</th><th>Standard ($)</th><th>Express 24h ($)</th></tr></thead>
+<tbody id="priceBody"></tbody>
+</table></div>
+</section>
+
+<section id="packages">
+<h2>Monthly Packages</h2>
+<p class="sub">Sample monthly plans — every package includes free pickup &amp; delivery in the local service area.</p>
+<div class="grid g3">
+<div class="card pkg"><h3>Essential Package</h3><div class="amount">$49</div><p>per month</p>
+<ul><li>20 lb wash &amp; fold</li><li>10 shirts pressed</li><li>Weekly pickup (4 times)</li><li>Normal delivery</li></ul>
+<button class="btn" type="button" data-action="choose-package" data-name="Essential Package ($49/month)">Choose Essential</button></div>
+<div class="card pkg hot"><span class="badge">Most Popular</span><h3>Family Package</h3><div class="amount">$99</div><p>per month</p>
+<ul><li>50 lb wash &amp; fold</li><li>25 shirts pressed</li><li>4 suits or dresses dry cleaned</li><li>Pickup twice a week</li><li>1 comforter free</li></ul>
+<button class="btn" type="button" data-action="choose-package" data-name="Family Package ($99/month)">Choose Family</button></div>
+<div class="card pkg"><h3>Office Package</h3><div class="amount">$149</div><p>per month</p>
+<ul><li>Uniforms &amp; staff laundry up to 100 lb</li><li>Daily pickup, next-day return</li><li>Monthly billing</li><li>Dedicated counter manager</li></ul>
+<button class="btn" type="button" data-action="choose-package" data-name="Office Package ($149/month)">Choose Office</button></div>
+</div>
+</section>
+
+<section id="calculator">
+<h2>Order Calculator</h2>
+<p class="sub">Enter quantities and choose standard or express — your total appears instantly.</p>
+<div class="two">
+<div class="panel">
+<div id="calcRows"></div>
+<label>Service speed</label>
+<label style="font-weight:400"><input type="radio" name="speed" value="normal" checked style="width:auto"> Standard (2–3 days)</label>
+<label style="font-weight:400"><input type="radio" name="speed" value="express" style="width:auto"> Express (24 hours)</label>
+<label style="font-weight:400"><input type="checkbox" id="pickupChk" style="width:auto"> Home pickup &amp; delivery ($4.99, free over $35)</label>
+</div>
+<div class="panel">
+<h3 style="margin-top:0;color:#073b4c">Your Estimate</h3>
+<div id="calcLines"><p class="sub">No items selected yet.</p></div>
+<div class="total-box">
+<div class="row"><span>Items subtotal</span><span id="calcSub">$0.00</span></div>
+<div class="row"><span>Express extra</span><span id="calcExpress">$0.00</span></div>
+<div class="row"><span>Pickup &amp; delivery</span><span id="calcPickup">$0.00</span></div>
+<div class="row grand"><span>Total</span><span id="calcTotal">$0.00</span></div>
+</div>
+<p><button class="btn alt" type="button" data-action="calc-to-booking">Book pickup with this estimate</button></p>
+<p class="sub">Estimate uses sample rates; the final bill is confirmed after garments are checked at the counter.</p>
+</div>
+</div>
+</section>
+
+<section id="tracking">
+<h2>Track Your Order</h2>
+<p class="sub">Enter your order number. Try sample IDs: <b>SS-1001</b>, <b>SS-1002</b>, <b>SS-1003</b>, <b>SS-1004</b>.</p>
+<div class="panel">
+<form id="trackForm">
+<label for="trackId">Order ID</label>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap"><input id="trackId" placeholder="e.g. SS-1001" style="flex:1;min-width:180px" required>
+<button class="btn" type="submit">Track</button></div>
+</form>
+<div id="trackResult"></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<p class="sub">A look at our shop and our work (sample photos).</p>
+<div class="grid g3 gallery">
+<figure class="card"><img src="__PIC6__" alt="Row of commercial washing machines in the laundry"><figcaption>Commercial washing machines</figcaption></figure>
+<figure class="card"><img src="__PIC7__" alt="Cleaned suit hanging ready for collection"><figcaption>Suits ready for collection</figcaption></figure>
+<figure class="card"><img src="__PIC8__" alt="Wedding gown after careful cleaning"><figcaption>Wedding gown care</figcaption></figure>
+<figure class="card"><img src="__PIC9__" alt="Freshly cleaned curtains hanging in a living room"><figcaption>Curtains — priced per lb</figcaption></figure>
+<figure class="card"><img src="__PIC10__" alt="Neatly folded clean blankets stacked together"><figcaption>Comforters &amp; quilts</figcaption></figure>
+</div>
+</section>
+
+<section id="booking">
+<h2>Book Home Pickup</h2>
+<p class="sub">Fill out the form to get an order reference for tracking. Bookings are saved only in this browser (demo).</p>
+<div class="two">
+<form class="panel" id="bookingForm">
+<label for="bkName">Your name</label><input id="bkName" required placeholder="e.g. Jordan Smith">
+<label for="bkPhone">Mobile number</label><input id="bkPhone" required placeholder="(555) 010-1234">
+<label for="bkService">Service</label>
+<select id="bkService"><option>Dry Cleaning</option><option>Wash &amp; Fold</option><option>Steam Press / Press Only</option><option>Stain Removal</option><option>Wedding / Formal Wear</option><option>Curtains / Comforters</option><option>Monthly Package</option></select>
+<label for="bkDate">Pickup date</label><input id="bkDate" type="date" required>
+<label for="bkSlot">Time slot</label>
+<select id="bkSlot"><option>9am – 12pm</option><option>12pm – 3pm</option><option>3pm – 6pm</option><option>6pm – 9pm</option></select>
+<label for="bkAddress">Pickup address</label><textarea id="bkAddress" rows="2" required placeholder="123 Main Street, Apt 4, Springfield, IL 62701"></textarea>
+<label for="bkNotes">Items / notes (optional)</label><textarea id="bkNotes" rows="2" placeholder="e.g. 2 suits, 5 shirts, 1 comforter"></textarea>
+<p><button class="btn" type="submit">Confirm Pickup Booking</button></p>
+<div class="msg" id="bookingMsg"></div>
+</form>
+<div class="panel">
+<h3 style="margin-top:0;color:#073b4c">My Orders</h3>
+<p class="sub">Bookings made in this browser appear here. Cancelling also updates the tracking status to Cancelled.</p>
+<div id="myOrders"></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQs &amp; Shop Hours</h2>
+<div class="two">
+<div>
+<details><summary>How long does standard delivery take?</summary><p>Standard orders are ready in 2–3 days. Express service delivers within 24 hours (express rates are in the price list).</p></details>
+<details><summary>Which areas do you pick up from?</summary><p>In this sample demo, pickup covers the local service area. The pickup fee is $4.99 and free on orders of $35 or more.</p></details>
+<details><summary>Will my wedding gown be safe?</summary><p>Wedding gowns and heavily embellished garments are checked separately, cleaned with a gentle method, quality-checked and packed in a protective cover.</p></details>
+<details><summary>When do I pay?</summary><p>Sample policy: pay by card or cash at delivery. Monthly packages are billed at the start of the month.</p></details>
+<details><summary>How do I track my order?</summary><p>Enter the order number from your booking (for example SS-1001) in Track Your Order above to see each step.</p></details>
+</div>
+<div class="panel">
+<h3 style="margin-top:0;color:#073b4c">Shop Hours &amp; Contact (Sample)</h3>
+<p><b>Monday – Saturday:</b> 9:00am – 10:00pm<br><b>Sunday:</b> 10:00am – 6:00pm</p>
+<p><b>Address:</b> 123 Main Street, Springfield, IL 62701 (sample)</p>
+<p><b>Phone:</b> (555) 010-5678 · <b>Text:</b> (555) 010-1234</p>
+<p><b>Email:</b> hello@example.com</p>
+</div>
+</div>
+</section>
+
+<section id="admin">
+<h2>Admin Panel (Demo)</h2>
+<p class="sub">Demo login — username: <b>admin</b> · password: <b>admin123</b></p>
+<form class="panel" id="adminLoginForm" style="max-width:460px">
+<label for="adUser">Username</label><input id="adUser" autocomplete="username">
+<label for="adPass">Password</label><input id="adPass" type="password" autocomplete="current-password">
+<p><button class="btn" type="submit">Login</button></p>
+<div class="msg" id="adminMsg"></div>
+</form>
+<div class="panel hidden" id="adminPanel">
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+<h3 style="margin:0;color:#073b4c;flex:1">Orders &amp; Prices</h3>
+<button class="btn small ghost" type="button" data-action="admin-reset">Reset demo data</button>
+<button class="btn small danger" type="button" data-action="admin-logout">Logout</button>
+</div>
+<p id="adminStats" class="sub"></p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Order</th><th>Customer</th><th>Service / Items</th><th>Total</th><th>Status (change = tracking update)</th></tr></thead>
+<tbody id="adminOrders"></tbody>
+</table></div>
+<h3 style="color:#073b4c">Edit Prices (USD $)</h3>
+<div id="adminPrices"></div>
+<p><button class="btn" type="button" data-action="admin-save-prices">Save Prices</button></p>
+<div class="msg" id="adminSaveMsg"></div>
+</div>
+</section>
+
+<section>
+<div class="note"><b>Demo note:</b> This is a demo website — the business, team, phone numbers, prices and orders are sample US data. Bookings, orders and price changes are saved only in this browser's local storage and do not appear for other users or devices. A real shop needs a backend and database so orders can be saved and shared everywhere.</div>
+</section>
+
+<footer>
+<p><b>Saaf Suthra Dry Cleaners</b> — Springfield, IL (sample demo)</p>
+<p>Mon–Sat 9am–10pm · Sun 10am–6pm · (555) 010-1234</p>
+<p>Demo website — sample data, prices in USD ($).</p>
+</footer>
+
+<script>
+"use strict";
+var DEFAULT_PRICES=[
+{id:"shirt",name:"Dress Shirt",unit:"per piece",normal:3.50,express:5.25},
+{id:"pants",name:"Pants / Trousers",unit:"per piece",normal:6.99,express:10.49},
+{id:"suit2",name:"Suit 2-Piece",unit:"per suit",normal:14.99,express:22.49},
+{id:"suit3",name:"Suit 3-Piece",unit:"per suit",normal:17.99,express:26.99},
+{id:"dress",name:"Dress",unit:"per piece",normal:12.99,express:19.49},
+{id:"coat",name:"Coat / Overcoat",unit:"per piece",normal:18.99,express:28.49},
+{id:"gown",name:"Wedding Gown",unit:"per piece",normal:149.00,express:199.00},
+{id:"curtains",name:"Curtains",unit:"per lb",normal:4.99,express:7.49},
+{id:"comforter",name:"Comforter / Blanket",unit:"per piece",normal:24.99,express:34.99},
+{id:"washfold",name:"Wash & Fold",unit:"per lb",normal:1.75,express:2.50},
+{id:"press",name:"Press Only",unit:"per piece",normal:2.50,express:3.75}
+];
+var STATUSES=["Order Received","Cleaning","Pressing","Quality Check","Ready for Delivery","Delivered"];
+function seedOrders(){return [
+{id:"SS-1001",name:"Faisal Mahmood (sample)",phone:"(555) 010-1111",service:"Dry Cleaning",items:"2 suits, 3 shirts",total:40.48,status:"Pressing",date:"",slot:"",address:"123 Main Street (sample)",mine:false},
+{id:"SS-1002",name:"Fatima Khan (sample)",phone:"(555) 010-2222",service:"Wedding / Formal Wear",items:"1 wedding gown",total:149.00,status:"Quality Check",date:"",slot:"",address:"456 Oak Avenue (sample)",mine:false},
+{id:"SS-1003",name:"Rizwan Aslam (sample)",phone:"(555) 010-3333",service:"Wash & Fold",items:"18 lb wash & fold",total:31.50,status:"Ready for Delivery",date:"",slot:"",address:"789 Maple Drive (sample)",mine:false},
+{id:"SS-1004",name:"Ayesha Tariq (sample)",phone:"(555) 010-4444",service:"Curtains / Comforters",items:"10 lb curtains, 2 comforters",total:99.88,status:"Delivered",date:"",slot:"",address:"321 Pine Street (sample)",mine:false}
+];}
+function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+var prices=load("ss_us_prices_v1",null)||JSON.parse(JSON.stringify(DEFAULT_PRICES));
+var orders=load("ss_us_orders_v1",null)||seedOrders();
+var adminIn=false;
+function money(n){return "$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function persist(){save("ss_us_prices_v1",prices);save("ss_us_orders_v1",orders);}
+function renderPrices(){
+document.getElementById("priceBody").innerHTML=prices.map(function(p){
+return "<tr><td><b>"+esc(p.name)+"</b></td><td>"+esc(p.unit)+"</td><td>"+money(p.normal)+"</td><td>"+money(p.express)+"</td></tr>";}).join("");
+}
+function renderCalcRows(){
+var old={};document.querySelectorAll(".calc-qty").forEach(function(i){old[i.dataset.id]=i.value;});
+document.getElementById("calcRows").innerHTML=prices.map(function(p){
+return '<div class="calc-row"><div><b>'+esc(p.name)+'</b><br><small>'+esc(p.unit)+' · '+money(p.normal)+' / express '+money(p.express)+'</small></div>'+
+'<input class="calc-qty" type="number" min="0" step="1" value="'+esc(old[p.id]||0)+'" data-id="'+p.id+'" aria-label="Quantity '+esc(p.name)+'">'+
+'<span class="calc-line" data-line="'+p.id+'">$0.00</span></div>';}).join("");
+calc();
+}
+function calc(){
+var speed=document.querySelector('input[name="speed"]:checked').value;
+var sub=0,normalSub=0,lines=[];
+prices.forEach(function(p){
+var inp=document.querySelector('.calc-qty[data-id="'+p.id+'"]');
+var qty=inp?Math.max(0,parseFloat(inp.value)||0):0;
+var rate=speed==="express"?p.express:p.normal;
+var amt=qty*rate;sub+=amt;normalSub+=qty*p.normal;
+var cell=document.querySelector('[data-line="'+p.id+'"]');if(cell)cell.textContent=money(amt);
+if(qty>0)lines.push("<p style='margin:.3rem 0'>"+esc(p.name)+" × "+qty+" ("+esc(p.unit)+") — <b>"+money(amt)+"</b></p>");
+});
+var pickup=document.getElementById("pickupChk").checked;
+var pickupFee=(pickup&&sub>0&&sub<35)?4.99:0;
+document.getElementById("calcLines").innerHTML=lines.length?lines.join(""):"<p class='sub'>No items selected yet.</p>";
+document.getElementById("calcSub").textContent=money(normalSub);
+document.getElementById("calcExpress").textContent=money(sub-normalSub);
+document.getElementById("calcPickup").textContent=pickup?(pickupFee?money(pickupFee):"FREE"):"$0.00";
+document.getElementById("calcTotal").textContent=money(sub+pickupFee);
+return{sub:sub,normalSub:normalSub,pickupFee:pickupFee,total:sub+pickupFee,speed:speed,lines:lines};
+}
+function stepsHtml(order){
+if(order.status==="Cancelled")return '<div class="steps"><div class="step now">Order Cancelled</div></div>';
+var idx=STATUSES.indexOf(order.status);if(idx<0)idx=0;
+return '<div class="steps">'+STATUSES.map(function(s,i){
+var cls=i<idx?"done":(i===idx?(s==="Delivered"?"done":"now"):"");
+return '<div class="step '+cls+'">'+esc(s)+"</div>";}).join("")+"</div>";
+}
+function orderCard(o,showCancel){
+return '<div class="order"><b>'+esc(o.id)+'</b> <span class="pill">'+esc(o.status)+'</span><br>'+
+esc(o.service)+(o.items?" — "+esc(o.items):"")+"<br>"+
+(o.date?"Pickup: "+esc(o.date)+" · "+esc(o.slot)+"<br>":"")+
+(o.address?"Address: "+esc(o.address)+"<br>":"")+
+(o.total?"Total: <b>"+money(o.total)+"</b><br>":"")+
+'<button class="btn small ghost" type="button" data-action="track-this" data-id="'+esc(o.id)+'">Track</button> '+
+(showCancel&&o.status!=="Delivered"&&o.status!=="Cancelled"?'<button class="btn small danger" type="button" data-action="cancel-order" data-id="'+esc(o.id)+'">Cancel order</button>':"")+
+"</div>";
+}
+function renderMyOrders(){
+var mine=orders.filter(function(o){return o.mine;});
+document.getElementById("myOrders").innerHTML=mine.length?mine.slice().reverse().map(function(o){return orderCard(o,true);}).join(""):"<p class='sub'>No bookings yet. Book your first pickup with the form — or track sample order SS-1001.</p>";
+}
+function showTracking(id){
+var box=document.getElementById("trackResult");
+var o=orders.filter(function(x){return x.id.toLowerCase()===String(id).trim().toLowerCase();})[0];
+if(!o){box.innerHTML='<div class="msg err">Order not found. Please check the ID — sample IDs are SS-1001 to SS-1004.</div>';return;}
+box.innerHTML='<div style="margin-top:1rem"><b>'+esc(o.id)+'</b> — '+esc(o.name)+'<br>'+esc(o.service)+(o.items?" · "+esc(o.items):"")+
+(o.total?"<br>Total: <b>"+money(o.total)+"</b>":"")+stepsHtml(o)+
+"<p class='sub'>Current status: <b>"+esc(o.status)+"</b>. If the status changes in the admin panel, it updates here right away.</p></div>";
+}
+function renderAdmin(){
+if(!adminIn)return;
+var revenue=orders.filter(function(o){return o.status!=="Cancelled";}).reduce(function(a,o){return a+(o.total||0);},0);
+document.getElementById("adminStats").textContent=orders.length+" orders · sample revenue "+money(revenue)+" · "+orders.filter(function(o){return o.status==="Delivered";}).length+" delivered";
+document.getElementById("adminOrders").innerHTML=orders.map(function(o){
+var opts=STATUSES.concat(["Cancelled"]).map(function(s){return '<option'+(s===o.status?" selected":"")+">"+esc(s)+"</option>";}).join("");
+return "<tr><td><b>"+esc(o.id)+"</b></td><td>"+esc(o.name)+"<br><small>"+esc(o.phone)+"</small></td><td>"+esc(o.service)+"<br><small>"+esc(o.items||"")+"</small></td><td>"+money(o.total)+'</td><td><select class="admin-status" data-id="'+esc(o.id)+'">'+opts+"</select></td></tr>";}).join("");
+document.getElementById("adminPrices").innerHTML=prices.map(function(p){
+return '<div class="calc-row"><div><b>'+esc(p.name)+'</b><br><small>'+esc(p.unit)+'</small></div>'+
+'<label style="margin:0">Normal<input class="price-normal" type="number" min="0" step="0.01" value="'+p.normal+'" data-id="'+p.id+'"></label>'+
+'<label style="margin:0">Express<input class="price-express" type="number" min="0" step="0.01" value="'+p.express+'" data-id="'+p.id+'"></label></div>';}).join("");
+}
+function renderAll(){renderPrices();renderCalcRows();renderMyOrders();renderAdmin();}
+document.addEventListener("input",function(e){if(e.target.classList.contains("calc-qty"))calc();});
+document.addEventListener("change",function(e){
+if(e.target.name==="speed"||e.target.id==="pickupChk")calc();
+if(e.target.classList.contains("admin-status")){
+var o=orders.filter(function(x){return x.id===e.target.dataset.id;})[0];
+if(o){o.status=e.target.value;persist();renderMyOrders();renderAdmin();
+var t=document.getElementById("trackId").value;if(t)showTracking(t);}
+}
+});
+document.addEventListener("submit",function(e){
+e.preventDefault();
+if(e.target.id==="trackForm"){showTracking(document.getElementById("trackId").value);}
+if(e.target.id==="bookingForm"){
+var num=1005+orders.filter(function(o){return o.mine;}).length;
+var id="SS-"+num;while(orders.some(function(o){return o.id===id;})){num++;id="SS-"+num;}
+var est=calc();
+var o={id:id,name:document.getElementById("bkName").value.trim(),phone:document.getElementById("bkPhone").value.trim(),
+service:document.getElementById("bkService").value,items:document.getElementById("bkNotes").value.trim(),
+total:est.total||0,status:"Order Received",date:document.getElementById("bkDate").value,
+slot:document.getElementById("bkSlot").value,address:document.getElementById("bkAddress").value.trim(),mine:true};
+orders.push(o);persist();renderMyOrders();renderAdmin();
+var m=document.getElementById("bookingMsg");m.className="msg ok";
+m.innerHTML="Booking confirmed! Your order reference is: <b>"+esc(id)+"</b>. Our driver will come for pickup on "+esc(o.date)+" during "+esc(o.slot)+". Use this ID in Track Your Order to follow the status.";
+document.getElementById("trackId").value=id;showTracking(id);
+e.target.reset();
+}
+if(e.target.id==="adminLoginForm"){
+var u=document.getElementById("adUser").value.trim(),p=document.getElementById("adPass").value;
+var m2=document.getElementById("adminMsg");
+if(u==="admin"&&p==="admin123"){adminIn=true;m2.className="msg";document.getElementById("adminPanel").classList.remove("hidden");renderAdmin();}
+else{m2.className="msg err";m2.textContent="Incorrect username or password. Demo login: admin / admin123";}
+}
+});
+document.addEventListener("click",function(e){
+var b=e.target.closest("[data-action]");if(!b)return;
+var a=b.dataset.action;
+if(a==="choose-package"){
+document.getElementById("bkService").value="Monthly Package";
+document.getElementById("bkNotes").value=b.dataset.name;
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+if(a==="calc-to-booking"){
+var est=calc();
+var parts=[];prices.forEach(function(p){var i=document.querySelector('.calc-qty[data-id="'+p.id+'"]');var q=i?parseFloat(i.value)||0:0;if(q>0)parts.push(p.name+" x "+q);});
+document.getElementById("bkNotes").value=(parts.join(", ")||"Items to be confirmed at the counter")+" | "+est.speed+" | Estimate "+money(est.total);
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+if(a==="track-this"){document.getElementById("trackId").value=b.dataset.id;showTracking(b.dataset.id);document.getElementById("tracking").scrollIntoView({behavior:"smooth"});}
+if(a==="cancel-order"){
+var o=orders.filter(function(x){return x.id===b.dataset.id;})[0];
+if(o){o.status="Cancelled";persist();renderMyOrders();renderAdmin();showTracking(o.id);}
+}
+if(a==="admin-logout"){adminIn=false;document.getElementById("adminPanel").classList.add("hidden");}
+if(a==="admin-reset"){
+prices=JSON.parse(JSON.stringify(DEFAULT_PRICES));orders=seedOrders();persist();renderAll();
+var m=document.getElementById("adminSaveMsg");m.className="msg ok";m.textContent="Demo data reset — sample orders SS-1001 to SS-1004 and original prices are back.";
+}
+if(a==="admin-save-prices"){
+prices.forEach(function(p){
+var n=document.querySelector('.price-normal[data-id="'+p.id+'"]'),x=document.querySelector('.price-express[data-id="'+p.id+'"]');
+if(n)p.normal=Math.max(0,parseFloat(n.value)||0);if(x)p.express=Math.max(0,parseFloat(x.value)||0);
+});
+persist();renderPrices();renderCalcRows();
+var m=document.getElementById("adminSaveMsg");m.className="msg ok";m.textContent="Prices saved — the price list and calculator are updated.";
+}
+});
+var d=new Date();d.setDate(d.getDate()+1);
+document.getElementById("bkDate").min=new Date().toISOString().slice(0,10);
+document.getElementById("bkDate").value=d.toISOString().slice(0,10);
+persist();renderAll();
+</script>
+</body>
+</html>
